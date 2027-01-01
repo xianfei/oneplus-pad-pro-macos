@@ -64,6 +64,8 @@ python3 scripts/pad_install.py inspect
 | 识别为 `OPD2404` / `OPD2403`，Bootloader 已解锁，活动槽明确，无未合并 OTA 快照 | 满足前置条件 | 进入第 2 步预览 |
 | 提示找不到设备（Windows） | 缺少 Google WinUSB 驱动或未授权 USB 调试 | 请用户检查设备管理器绑定 Android WinUSB 驱动并确认平板弹窗授权 |
 | 处于 `fastbootd`（`is-userspace: yes`） | 处于用户态 Fastboot | 切换至 Bootloader Fastboot 后重新体检 |
+| 处于 ColorOS 17（Android 17）且无法稳定停留 Bootloader Fastboot | 原厂 `abl` 已关闭传统 USB Fastboot 枚举 | 须先通过官方降级工具或全量降级包回退至 ColorOS 16，严禁单刷旧版 `abl.img` |
+| `fastboot devices` 显示 `????????????` 或报 `no link` | Android 暖复位进 Fastboot 后 USB 链路异常 | 优先从 macOS `PadCompanion` 底部点 **Fastboot** 进入，或在 Android 下彻底关机后按 **音量下 + 电源键** 冷启动进入 |
 | 检测到未合并的 Android OTA 快照 | 分区正处于动态更新过渡态 | 立即中止，请用户先重启进 Android 完成系统更新合并 |
 | Bootloader 未解锁 | 无法临时引导内存安装器 | 请用户先完成官方允许的 Bootloader 解锁并备份数据 |
 
@@ -113,5 +115,5 @@ python3 scripts/pad_install.py bootstrap --action restore
 - **无法进入 macOS 时快速回到 Android**：开机长按 **音量下键** 可通过 `Stage 0` 直接跳过 UEFI 启动原厂 Android。
 - **首次进入 macOS 后的基础核对**：
   1. 无外接键盘时确认屏幕软键盘（`pad-osk`）在登录框正常弹出；
-  2. 通过右上角状态栏图标（`PadCompanion`）查看电量、功率、温度与双系统切换选项，按需测试 Wi-Fi 与自动旋屏自检（`/private/var/ngpu/bin/pad-rotated --probe`）；
+  2. 通过右上角状态栏图标（`PadCompanion`）查看电量、功率、温度、在线更新（含「重刷最新版」）与底部双系统切换按钮，按需测试 Wi-Fi 与自动旋屏自检（`/private/var/ngpu/bin/pad-rotated --probe`）；
   3. 建议在确认双系统运行稳定后，择机导出并留存一份 `export-undo` 救援备份包。

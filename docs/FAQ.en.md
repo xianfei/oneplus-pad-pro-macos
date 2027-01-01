@@ -78,7 +78,7 @@ This guide answers common questions for **OnePlus Pad Pro (`OPD2404`)** and glob
 
 ### 3. What does the `PadCompanion` menu bar icon provide?
 Click the tablet icon in the top-right menu bar:
-- **Live Hardware Telemetry**: Battery %, real-time charge/discharge watts, fine-grained charging protocol & bypass/thermal-hold state (USB-C PD 9V / QC 9V / USB Wall, plus persisted "Last Charge" protocol & peak wattage after unplugging), battery temperature, CPU usage & live frequency/boost state, SoC & GPU temperatures, magnetic stylus battery, RAM usage, and panel refresh rate (optional live power/CPU readout in the menu bar).
+- **Live Hardware Telemetry**: Battery %, real-time charge/discharge watts, charging protocol & bypass/thermal-hold state (67W SUPERVOOC / USB-C PD 9V / QC 9V / USB Wall, plus persisted "Last Charge" protocol & peak wattage after unplugging), battery temperature, CPU usage & live frequency/boost state, smoothed CPU core average temperature (with hotspot details available under expanded hardware stats) & GPU temperature, magnetic stylus battery, RAM usage, and panel refresh rate (optional live power/CPU readout in the menu bar).
 - **Quick Controls**:
   - **Keep Awake**: Prevent display idle sleep;
   - **Auto-Rotate Screen**: Lock/unlock 4-way auto-rotation immediately;
@@ -93,8 +93,8 @@ Click the tablet icon in the top-right menu bar:
   - **Palm Reject (Off / Standard / Strong)**: Tune accidental trackpad palm rejection while typing on the official magnetic keyboard (wired Pogo or Bluetooth) without blocking shortcuts or clicks;
   - **Tap screen to wake**: Toggle touch-to-wake while the screen is off; closing the magnetic cover always blocks touch input and accidental wakes;
   - **Independent Reverse Mouse / Trackpad Scroll**: Control mouse and trackpad scroll direction separately (with step-by-step Accessibility permission instructions if not yet granted).
-- **Diagnostics, Maintenance & Updates**: One-click **Export Hardware Diagnostics** (read-only telemetry including charge policy, Night Shift, and reboot-persistent crashlog summary `hw.opd2404_crashlog_status`, zero credentials; or run the sudo-free `pad-diag.sh --json` CLI), **Reinstall / Upgrade Maintenance** preflight submenu (installed version, remote version check, Releases link, local upgrade instructions, reboot to boot menu), and **Check for Updates** (tracks official stable releases only by default while filtering out drafts and pre-releases; opt in to the preview channel or pass `--prerelease` to receive pre-release builds).
-- **Dual-Boot Switching**: One-click reboot to Android, Boot Menu, or Fastboot.
+- **Diagnostics, Maintenance & Updates**: One-click **Export Hardware Diagnostics** (read-only telemetry including charge policy, Night Shift, and reboot-persistent crashlog summary `hw.opd2404_crashlog_status`, zero credentials; or run the sudo-free `pad-diag.sh --json` CLI), **Check for Updates & Live Upgrade** (tracks official stable releases by default with optional preview channel and startup silent-check toggle; when already on the latest version, **Reinstall Latest** clears cached archives for a fresh full overwrite), plus one-click rollback and maintenance preflight tools.
+- **Dual-Boot Switching & Shutdown Options**: One-click bottom buttons to reboot into **Android**, **Boot Menu**, or **Fastboot**, with a remembered "Reopen windows when logging back in" checkbox in shutdown/switch confirmation dialogs (off by default).
 
 ### 4. How do auto-rotation (`pad-rotated`), rear torch (`pad-torch`), and Low Power Mode (`pad-powerd`) behave?
 - **Auto-Rotation & Display Scaling**: Rotates smoothly across 0° / 90° / 180° / 270° with touch/stylus coordinate sync and 4-way 6-speaker stereo channel remapping. The 12.1-inch 3K panel advertises `Display P3` wide color gamut, 5 Retina HiDPI scaling modes (150% / 175% / 200% / 225% / 250%, default 200%), 30 Hz idle refresh drop, and 120 Hz stylus anti-drop mode. Attaching the official magnetic keyboard via Pogo pins locks landscape (0°); detaching to Bluetooth mode restores free rotation after a 1.5 s debounce. On older kernels lacking touch-rotation sync, it stays in safe read-only mode. Check with `/private/var/ngpu/bin/pad-rotated --probe`.
@@ -118,7 +118,7 @@ Click the tablet icon in the top-right menu bar:
 ## 4. Dual-Boot Switching, Upgrades & Restore
 
 ### 1. How do I switch between macOS and Android?
-1. **From macOS**: Click `PadCompanion` in the menu bar → Restart to Android / Boot Menu / Fastboot.
+1. **From macOS**: Click `PadCompanion` in the menu bar → click **Android**, **Boot Menu**, or **Fastboot** at the bottom.
 2. **From rooted Android**: Run `sh userland/boot-switch/android/pad-boot-switch.sh next macos`.
 3. **Hardware keys on boot**: Hold **Volume Down** to boot stock Android directly via `Stage 0`; hold **Volume Up** to enter the 3K bilingual UEFI boot menu.
 

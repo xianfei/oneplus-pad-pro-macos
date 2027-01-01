@@ -115,7 +115,7 @@ python3 scripts/pad_install.py bootstrap --action upgrade
 python3 scripts/pad_install.py bootstrap --action restore
 ```
 
-> After installation, routine kernel/driver/userspace updates can be checked and applied directly in-place from **PadCompanion** in the macOS menu bar without switching back to Android.
+> After installation, routine kernel/driver/userspace updates can be checked and applied directly in-place from **PadCompanion** → **Check Updates** in the macOS menu bar without switching back to Android (including one-click **Reinstall Latest** when already up to date).
 
 ### 3. First Boot & Default Account
 
@@ -178,7 +178,7 @@ Daily OS switching uses PMK8550 PMIC SDAM2 one-shot flags without rewriting `boo
 | Hold **Volume Up** on boot | Forces the 3K bilingual UEFI boot menu |
 | Hold **Power + Volume Down** (~10 s) | Enters stock `bootloader fastboot` |
 
-- **Inside macOS**: Click the **`PadCompanion`** menu bar icon to view live telemetry (battery, power, charging protocol, CPU frequency, SoC/GPU temperature, stylus battery, refresh rate), control rear torch brightness, toggle Keep Awake / auto-rotate / Touch Keyboard / independent scroll direction, open the **Reinstall / Upgrade Maintenance** preflight menu, or reboot directly into Android / Boot Menu / Fastboot.
+- **Inside macOS**: Click the **`PadCompanion`** menu bar icon to view live telemetry (battery, power, 67W SUPERVOOC / PD / QC charging protocol, CPU frequency & smoothed core temperature, GPU temperature, stylus battery, refresh rate), control rear torch brightness and Night Shift, toggle Keep Awake / auto-rotate / Touch Keyboard / independent scroll direction, run live updates or **Reinstall Latest**, or click **Android** / **Boot Menu** / **Fastboot** at the bottom to switch OS cleanly.
 - **CLI switching**: `sudo boot-switch next android` (macOS), `sh pad-boot-switch.sh next macos` (rooted Android), or `python3 scripts/pad_install.py switch macos` (host USB).
 
 ---

@@ -63,7 +63,7 @@
 
 本项目保留早期开源阶段 `breezeczz/UniXNU-caihong` 的 Git 提交历史，现已独立维护演进，不再从其变更许可协议后的后续提交拉取代码。为保持清晰的目录分层与上游通用组件对接效率，请遵循以下分层隔离规范：
 
-- **高频上游同步区（尽量最小侵入）**：`package/`（SM8650 / OPD2404 内核板级驱动）、`patches/`（XNU 与组件补丁）、`drivers/PadNativeMetal/`（原生 Metal 渲染栈）、`porting.toml` 与 `AGENTS.md`。确需对接底层能力时，优先以独立新增源文件加极薄挂载入口的方式实现。
+- **高频上游同步区（尽量最小侵入）**：`package/`（SM8650 / OPD2404 内核板级驱动）、`patches/`（XNU 与组件补丁）、`drivers/PadNativeMetal/`（原生 Metal 渲染栈）与 `porting.toml`。确需对接底层能力时，优先以独立新增源文件加极薄挂载入口的方式实现。
 - **外围配套区（与上游驱动解耦的目录约定）**：
   - `userland/`：用户态系统服务与桌面配套组件；
   - `boot/` 与 `installer/`：引导与主机/设备部署工具；
